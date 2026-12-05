@@ -1,3 +1,8 @@
-def nao_sei (a):
-    for i in range (3):
-        return a
+import pygame
+
+pygame.init()
+
+print("Pygame instalado com sucesso!")
+print("Versão:", pygame.version.ver)
+
+pygame.quit()
