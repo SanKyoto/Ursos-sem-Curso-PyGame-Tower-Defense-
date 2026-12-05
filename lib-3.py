@@ -21,7 +21,7 @@ TIPOS_TORRE = {
 def posicionar_torre(torres, posicao, tipo, moedas, caminho):
 
     if tipo not in TIPOS_TORRE:
-        return modeas, False
+        return moedas, False
 
     configuracao = TIPOS_TORRE[tipo]
 
