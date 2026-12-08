@@ -17,6 +17,8 @@ while rodando:
             rodando = False
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.gelo, False, lib.caminho, 70)
+    for ponto in lib.caminho:
+        pygame.draw.circle(tela, lib.gelo, ponto, 35)
     tela.blit(zumbi, (zumbi_x - 25, zumbi_y - 25))
     pygame.display.update()
     relogio.tick(60)
