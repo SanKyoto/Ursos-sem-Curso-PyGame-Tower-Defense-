@@ -25,6 +25,11 @@ fonte = pygame.font.SysFont("Arial", 30)
 rodando = True
 while rodando:
     for evento in pygame.event.get():
+        if evento.type == pygame.KEYDOWN:
+            if evento.key == pygame.K_1:
+                torres.selecionar_torre("gelo")
+            elif evento.key == pygame.K_2:
+                torres.selecionar_torre("fogo")
         if evento.type == pygame.QUIT:
             rodando = False
     ondas.gerar_magos(lib.caminho)
