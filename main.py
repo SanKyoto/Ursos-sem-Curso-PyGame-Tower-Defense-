@@ -1,6 +1,7 @@
 import pygame
 import lib_1 as lib
 import inimigos
+import ondas
 pygame.init()
 tela = pygame.display.set_mode((lib.Largura, lib.Altura))
 pygame.display.set_caption("Tower Defense")
@@ -14,7 +15,7 @@ while rodando:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             rodando = False
-    inimigos.gerar_zumbis(lib.caminho)
+    ondas.gerar_zumbis(lib.caminho)
     inimigos.movimentar_zumbis(lib.caminho)
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.gelo, False, lib.caminho, 70)
