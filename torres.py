@@ -34,3 +34,8 @@ def verificar_caminho(x, y, caminho):
         if esquerda <= x <= direita and baixo <= y <= baixo:
             return True
     return False
+def verificar_torres(x, y):
+    for i in torres:
+        if abs(x - i["x"]) < tamanho and abs(y - i["y"]) < tamanho:
+            return False
+    return True
