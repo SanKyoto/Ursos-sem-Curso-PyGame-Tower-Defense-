@@ -26,3 +26,6 @@ def posicionar_torre(torres, posicao, tipo, moedas, caminho):
     configuracao = TIPOS_TORRE[tipo]
 
     x, y = posicao
+
+    if moedas < configuracao["preco"]:
+        return moedas, False
