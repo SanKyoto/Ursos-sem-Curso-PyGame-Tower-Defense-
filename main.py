@@ -30,6 +30,10 @@ while rodando:
                 torres.selecionar_torre("gelo")
             elif evento.key == pygame.K_2:
                 torres.selecionar_torre("fogo")
+        if evento.type == pygame.MOUSEBUTTONDOWN:
+            if evento.button == 1:
+                x, y = evento.pos
+                torres.criar_torre(x, y, lib.caminho)
         if evento.type == pygame.QUIT:
             rodando = False
     ondas.gerar_magos(lib.caminho)
