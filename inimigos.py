@@ -8,7 +8,9 @@ def criar_magos(caminho):
         "x": caminho[0][0],
         "y": caminho[0][1],
         "destino": 1,
-        "velocidade": velocidade
+        "velocidade": velocidade,
+        "vida": 75,
+        "vida_maxima": 75
     }
     magos.append(mago)
 
@@ -36,3 +38,5 @@ def movimentar_magos(caminho):
 def desenhar_magos(tela, imagem):
     for z in magos:
         tela.blit(imagem, (z["x"] - 40, z["y"] - 40))
+def receber_dano(inimigo, dano):
+    inimigo["vida"] -= dano
