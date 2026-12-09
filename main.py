@@ -1,4 +1,5 @@
 import pygame
+import interfaces
 import lib_1 as lib
 import inimigos
 import ondas
@@ -10,6 +11,7 @@ mapa = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\mapa.jpg")
 mapa = pygame.transform.scale(mapa, (lib.Largura, lib.Altura))
 zumbi = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\zumbi.png").convert_alpha()
 zumbi = pygame.transform.scale(zumbi, (50, 50))
+fonte = pygame.font.SysFont("Arial", 30)
 rodando = True
 while rodando:
     for evento in pygame.event.get():
@@ -17,11 +19,13 @@ while rodando:
             rodando = False
     ondas.gerar_zumbis(lib.caminho)
     inimigos.movimentar_zumbis(lib.caminho)
+    ondas.proxima_onda()
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.gelo, False, lib.caminho, 70)
     for ponto in lib.caminho:
         pygame.draw.circle(tela, lib.gelo, ponto, 35)
     inimigos.desenhar_zumbis(tela, zumbi)
+    interfaces.desenhar_ondas(tela, fonte)
     pygame.display.update()
     relogio.tick(60)
 pygame.quit()
