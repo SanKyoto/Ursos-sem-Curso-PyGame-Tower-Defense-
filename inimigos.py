@@ -1,18 +1,18 @@
 import jogador
 #Variáveis
-zumbis = []
-velocidade = 15
+magos = []
+velocidade = 2
 #Funções
-def criar_zumbi(caminho):
-    zumbi = {
+def criar_magos(caminho):
+    mago = {
         "x": caminho[0][0],
         "y": caminho[0][1],
         "destino": 1,
         "velocidade": velocidade
     }
-    zumbis.append(zumbi)
+    magos.append(mago)
 
-def movimentar_zumbi(x, y, destino, caminho, velocidade):
+def movimentar_mago(x, y, destino, caminho, velocidade):
     alvo_x = caminho[destino][0]
     alvo_y = caminho[destino][1]
     if x < alvo_x:
@@ -27,12 +27,12 @@ def movimentar_zumbi(x, y, destino, caminho, velocidade):
         destino += 1
     return x, y, destino
 
-def movimentar_zumbis(caminho):
-    for z in zumbis:
-        z["x"], z["y"], z["destino"] = movimentar_zumbi(z["x"], z["y"], z["destino"], caminho, z["velocidade"])
+def movimentar_magos(caminho):
+    for z in magos:
+        z["x"], z["y"], z["destino"] = movimentar_mago(z["x"], z["y"], z["destino"], caminho, z["velocidade"])
         if z["destino"] == len(caminho):
-            zumbis.remove(z)
+            magos.remove(z)
             jogador.perder_vida()
-def desenhar_zumbis(tela, imagem):
-    for z in zumbis:
+def desenhar_magos(tela, imagem):
+    for z in magos:
         tela.blit(imagem, (z["x"] - 25, z["y"] - 25))
