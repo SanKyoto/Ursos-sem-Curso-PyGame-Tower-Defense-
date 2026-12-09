@@ -28,10 +28,8 @@ def criar_raio(torre, inimigo):
 def atacar():
     for i in torres.torres:
         i["contador"] += 1
-
         if i["contador"] >= i["intervalo"]:
             inimigo = encontrar_inimigo(i)
-
-            if inimigo is not None:
+            if inimigo != None:
                 criar_raio(i, inimigo)
                 i["contador"] = 0
