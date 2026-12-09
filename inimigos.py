@@ -40,3 +40,6 @@ def desenhar_magos(tela, imagem):
         tela.blit(imagem, (z["x"] - 40, z["y"] - 40))
 def receber_dano(inimigo, dano):
     inimigo["vida"] -= dano
+    if inimigo["vida"] <= 0:
+        magos.remove(inimigo)
+        jogador.ganhar_dinheiro(25)
