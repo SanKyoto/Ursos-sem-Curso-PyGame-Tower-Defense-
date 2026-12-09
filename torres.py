@@ -48,3 +48,24 @@ def verificar_limites(x, y):
     if y < 40 or y > lib.Altura - 40:
         return False
     return True
+def criar_torre (x,y,caminho):
+    tipo= tipos[selecionada]
+    if jogador.dinheiro < tipo["preco"]:
+        return
+    if not verificar_caminho(x,y,caminho):
+        return
+    if not verificar_torres(x,y):
+        return
+    if not verificar_limites(x,y):
+        return
+    torre={
+        "x":x,
+        "y":y,
+        "tipo:":selecionada,
+        "dano":tipo["dano"],
+        "alcance":tipo["alcance"],
+        "intervalo":tipo["intervalo"],
+        "contador":0
+    }
+    torres.append(torre)
+    jogador.gastar_dinheiro(tipo["preco"])
