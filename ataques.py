@@ -14,3 +14,13 @@ def encontrar_inimigo(torre):
         if distancia <= torre["alcance"]:
             return i
     return None
+def criar_raio(torre, inimigo):
+    raio = {
+        "x": torre["x"],
+        "y": torre["y"],
+        "alvo": inimigo,
+        "tipo": torre["tipo"],
+        "dano": torre["dano"],
+        "duracao": 15
+    }
+    raios.append(raio)
