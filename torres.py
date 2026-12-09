@@ -1,20 +1,21 @@
-import jogadores
-import biblioteca as bib
+import jogador
+import biblioteca as lib
 
-TIPOS_MAGO = {
+torres = []
+selecionada = "fogo"
+tamanho = 80
+tipos = {
     "fogo": {
         "preco": 150,
-        "dano": 20,
-        "alcance": 80,
-        "intervalo": 700,
-        "cor": (255, 80, 20)
+        "dano": 25,
+        "alcance": 120,
+        "intervalo": 90,
     },
 
     "gelo": {
         "preco": 100,
         "dano": 10,
-        "alcance": 80,
-        "intervalo": 900,
-        "cor": (50, 180, 255)
+        "alcance": 150,
+        "intervalo": 60,
     }
 }
