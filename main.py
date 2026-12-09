@@ -46,6 +46,7 @@ while rodando:
     for ponto in lib.caminho:
         pygame.draw.circle(tela, lib.terra, ponto, 35)
     inimigos.desenhar_magos(tela, mago)
+    torres.desenhar_torres(tela, imagens_torres)
     interfaces.desenhar_ondas(tela, fonte)
     interfaces.desenhar_vidas(tela, fonte)
     interfaces.desenhar_dinheiro(tela, fonte)
