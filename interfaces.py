@@ -24,6 +24,6 @@ def desenhar_selecao(tela, fonte):
     else:
         nome = "Mago de Fogo - 150"
     texto = fonte.render(nome, True, preto)
-    tela.blint(texto, (900, 20))
+    tela.blit(texto, (900, 20))
     texto = fonte.render("1 - Gelo | 2 - Fogo", True, preto)
-    tela.blint(texto, (900, 60))
+    tela.blit(texto, (900, 60))
