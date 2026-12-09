@@ -4,9 +4,9 @@ pygame.init()
 tela = pygame.display.set_mode((lib.Largura, lib.Altura))
 pygame.display.set_caption("Tower Defense")
 relogio = pygame.time.Clock()
-mapa = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\mapa.jpg")
+mapa = pygame.image.load("img/mapa.jpg")
 mapa = pygame.transform.scale(mapa, (lib.Largura, lib.Altura))
-zumbi = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\zumbi.png").convert_alpha()
+zumbi = pygame.image.load("img/zumbi.png").convert_alpha()
 zumbi = pygame.transform.scale(zumbi, (50, 50))
 zumbi_x = lib.caminho[0][0]
 zumbi_y = lib.caminho[0][1]
