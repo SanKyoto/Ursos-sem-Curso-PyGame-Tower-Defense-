@@ -50,6 +50,7 @@ while rodando:
     interfaces.desenhar_ondas(tela, fonte)
     interfaces.desenhar_vidas(tela, fonte)
     interfaces.desenhar_dinheiro(tela, fonte)
+    interfaces.desenhar_selecao(tela, fonte)
     pygame.display.update()
     relogio.tick(60)
 pygame.quit()
