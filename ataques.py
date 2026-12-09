@@ -24,7 +24,6 @@ def criar_raio(torre, inimigo):
         "duracao": 15
     }
     raios.append(raio)
-
 def atacar():
     for i in torres.torres:
         i["contador"] += 1
@@ -33,3 +32,8 @@ def atacar():
             if inimigo != None:
                 criar_raio(i, inimigo)
                 i["contador"] = 0
+def atualizar_raios():
+    for i in raios.copy():
+        i["duracao"] -= 1
+        if i["duracao"] <= 0 or i["alvo"] not in inimigos.magos:
+            raios.remove(i)
