@@ -25,17 +25,26 @@ def selecionar_torre(tipo):
     selecionada = tipo
 
 def verificar_caminho(x, y, caminho):
-    for i in range (len(caminho) - 1):
+    for i in range(len(caminho) - 1):
         x1, y1 = caminho[i]
-        x2, y2 = caminho [i + 1]
-        esquerda = min (x1, x2 - 75)
-        direita = max (y1, y2) + 75
-        baixo = max (y1, y2) + 75
-        if esquerda <= x <= direita and baixo <= y <= baixo:
-            return True
-    return False
-def verificar_torres(x, y):
-    for i in torres:
-        if abs(x - i["x"]) < tamanho and abs(y - i["y"]) < tamanho:
+        x2, y2 = caminho[i + 1]
+        esquerda = min(x1, x2) - 75
+        direita = max(x1, x2) + 75
+        cima = min(y1, y2) - 75
+        baixo = max(y1, y2) + 75
+        if esquerda <= x <= direita and cima <= y <= baixo:
             return False
+    return True
+
+def verificar_torres(x, y):
+    for t in torres:
+        if abs(x - t["x"]) < tamanho and abs(y - t["y"]) < tamanho:
+            return False
+    return True
+
+def verificar_limites(x, y):
+    if x < 40 or x > lib.Largura - 40:
+        return False
+    if y < 40 or y > lib.Altura - 40:
+        return False
     return True
