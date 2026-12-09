@@ -4,6 +4,7 @@ import biblioteca as lib
 torres = []
 selecionada = "fogo"
 tamanho = 80
+torre_selecionada = None
 tipos = {
     "fogo": {
         "preco": 150,
@@ -66,7 +67,9 @@ def criar_torre (x,y,caminho):
         "dano":tipo["dano"],
         "alcance":tipo["alcance"],
         "intervalo":tipo["intervalo"],
-        "contador":0
+        "contador":0,
+        "nivel": 1,
+        "valor": tipo["preco"]
     }
     torres.append(torre)
     jogador.gastar_dinheiro(tipo["preco"])
