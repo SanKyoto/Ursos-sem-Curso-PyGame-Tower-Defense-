@@ -37,3 +37,11 @@ def atualizar_raios():
         i["duracao"] -= 1
         if i["duracao"] <= 0 or i["alvo"] not in inimigos.magos:
             raios.remove(i)
+def desenhar_raios(tela):
+    for i in raios:
+        if["tipo"] == "gelo":
+            cor = azul
+        else:
+            cor = laranja
+        alvo = i["alvo"]
+        pygame.draw.line(tela, cor, (i["x"], i["y"]))
