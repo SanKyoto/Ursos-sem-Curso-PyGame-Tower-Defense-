@@ -28,7 +28,7 @@ def movimentar_mago(x, y, destino, caminho, velocidade):
     return x, y, destino
 
 def movimentar_magos(caminho):
-    for z in magos:
+    for z in magos.copy():
         z["x"], z["y"], z["destino"] = movimentar_mago(z["x"], z["y"], z["destino"], caminho, z["velocidade"])
         if z["destino"] == len(caminho):
             magos.remove(z)

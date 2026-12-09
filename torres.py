@@ -62,7 +62,7 @@ def criar_torre (x,y,caminho):
     torre={
         "x":x,
         "y":y,
-        "tipo:":selecionada,
+        "tipo":selecionada,
         "dano":tipo["dano"],
         "alcance":tipo["alcance"],
         "intervalo":tipo["intervalo"],
