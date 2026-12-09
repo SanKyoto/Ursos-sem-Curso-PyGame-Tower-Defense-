@@ -1,5 +1,11 @@
 vidas=20
 dinheiro=500
-def perder_vida ():
+def perder_vida():
     global vidas
-    vidas-=1
+    vidas -= 1
+def ganhar_dinheiro(valor):
+    global dinheiro 
+    dinheiro += valor
+def gastar_dinheiro(valor):
+    global dinheiro
+    dinheiro -= valor
