@@ -1,3 +1,4 @@
+import jogador
 #Variáveis
 zumbis = []
 velocidade = 2
@@ -31,6 +32,7 @@ def movimentar_zumbis(caminho):
         z["x"], z["y"], z["destino"] = movimentar_zumbi(z["x"], z["y"], z["destino"], caminho, z["velocidade"])
         if z["destino"] == len(caminho):
             zumbis.remove(z)
+            jogador.perder_vida()
 def desenhar_zumbis(tela, imagem):
     for z in zumbis:
         tela.blit(imagem, (z["x"] - 25, z["y"] - 25))
