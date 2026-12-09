@@ -48,6 +48,7 @@ def verificar_limites(x, y):
     if y < 40 or y > lib.Altura - 40:
         return False
     return True
+
 def criar_torre (x,y,caminho):
     tipo= tipos[selecionada]
     if jogador.dinheiro < tipo["preco"]:
@@ -69,3 +70,8 @@ def criar_torre (x,y,caminho):
     }
     torres.append(torre)
     jogador.gastar_dinheiro(tipo["preco"])
+
+def desenhar_torres(tela, imagens):
+    for i in torres:
+        imagem = imagens[i["tipo"]]
+        tela.blit(imagem, (i["x"] - 40, i["y"] - 40))
