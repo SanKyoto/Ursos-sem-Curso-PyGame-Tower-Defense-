@@ -35,4 +35,4 @@ def movimentar_magos(caminho):
             jogador.perder_vida()
 def desenhar_magos(tela, imagem):
     for z in magos:
-        tela.blit(imagem, (z["x"] - 25, z["y"] - 25))
+        tela.blit(imagem, (z["x"] - 40, z["y"] - 40))
