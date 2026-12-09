@@ -24,6 +24,9 @@ def criar_raio(torre, inimigo):
         "duracao": 15
     }
     raios.append(raio)
+
+    inimigos.receber_dano(inimigo, torre["dano"])
+
 def atacar():
     for i in torres.torres:
         i["contador"] += 1
@@ -45,3 +48,4 @@ def desenhar_raios(tela):
             cor = laranja
         alvo = i["alvo"]
         pygame.draw.line(tela, cor, (i["x"], i["y"]), (alvo["x"], alvo["y"]), 5)
+        
