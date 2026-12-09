@@ -19,3 +19,7 @@ tipos = {
         "intervalo": 60,
     }
 }
+
+def selecionar_torre(tipo):
+    global selecionada
+    selecionada = tipo
