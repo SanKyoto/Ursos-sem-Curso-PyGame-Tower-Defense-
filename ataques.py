@@ -9,7 +9,7 @@ def calcular_distancia(x1, y1, x2, y2):
     distancia = ((x2 - x1)**2 + (y2 - y1))**0.5
     return distancia
 def encontrar_inimigo(torre):
-    for i in inimigos.mago:
+    for i in inimigos.magos:
         distancia = calcular_distancia(torre["x"], torre["y"], i["x"], i["y"])
         if distancia <= torre["alcance"]:
             return i
@@ -39,9 +39,9 @@ def atualizar_raios():
             raios.remove(i)
 def desenhar_raios(tela):
     for i in raios:
-        if["tipo"] == "gelo":
+        if i["tipo"] == "gelo":
             cor = azul
         else:
             cor = laranja
         alvo = i["alvo"]
-        pygame.draw.line(tela, cor, (i["x"], i["y"]))
+        pygame.draw.line(tela, cor, (i["x"], i["y"]), (alvo["x"], alvo["y"]), 5)

@@ -5,6 +5,7 @@ import inimigos
 import ondas
 import jogador
 import torres
+import ataques
 pygame.init()
 tela = pygame.display.set_mode((lib.Largura, lib.Altura))
 pygame.display.set_caption("Tower Defense")
@@ -38,6 +39,8 @@ while rodando:
             rodando = False
     ondas.gerar_magos(lib.caminho)
     inimigos.movimentar_magos(lib.caminho)
+    ataques.atacar()
+    ataques.atualizar_raios()
     if jogador.vidas <= 0:
         rodando = False
     ondas.proxima_onda()
@@ -47,6 +50,7 @@ while rodando:
         pygame.draw.circle(tela, lib.terra, ponto, 35)
     inimigos.desenhar_magos(tela, mago)
     torres.desenhar_torres(tela, imagens_torres)
+    ataques.desenhar_raios(tela)
     interfaces.desenhar_ondas(tela, fonte)
     interfaces.desenhar_vidas(tela, fonte)
     interfaces.desenhar_dinheiro(tela, fonte)
