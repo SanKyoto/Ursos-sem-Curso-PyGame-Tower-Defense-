@@ -3,6 +3,7 @@ import interfaces
 import biblioteca as lib
 import inimigos
 import ondas
+import jogador
 pygame.init()
 tela = pygame.display.set_mode((lib.Largura, lib.Altura))
 pygame.display.set_caption("Tower Defense")
@@ -19,6 +20,8 @@ while rodando:
             rodando = False
     ondas.gerar_zumbis(lib.caminho)
     inimigos.movimentar_zumbis(lib.caminho)
+    if jogador.vidas <= 0:
+        rodando = False
     ondas.proxima_onda()
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.gelo, False, lib.caminho, 70)

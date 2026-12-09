@@ -1,7 +1,7 @@
 import jogador
 #Variáveis
 zumbis = []
-velocidade = 2
+velocidade = 15
 #Funções
 def criar_zumbi(caminho):
     zumbi = {
