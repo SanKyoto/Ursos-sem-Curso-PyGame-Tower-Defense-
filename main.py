@@ -1,6 +1,6 @@
 import pygame
 import interfaces
-import lib_1 as lib
+import biblioteca as lib
 import inimigos
 import ondas
 pygame.init()
