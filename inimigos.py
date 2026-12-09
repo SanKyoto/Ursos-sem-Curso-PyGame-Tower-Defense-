@@ -1,7 +1,10 @@
 import jogador
+import pygame
 #Variáveis
 magos = []
 velocidade = 2
+vermelho = (200, 0, 0)
+verde = (0, 200, 0)
 #Funções
 def criar_magos(caminho):
     mago = {
@@ -38,8 +41,17 @@ def movimentar_magos(caminho):
 def desenhar_magos(tela, imagem):
     for z in magos:
         tela.blit(imagem, (z["x"] - 40, z["y"] - 40))
+        desenhar_barra_vida(tela, z)
 def receber_dano(inimigo, dano):
     inimigo["vida"] -= dano
     if inimigo["vida"] <= 0:
         magos.remove(inimigo)
         jogador.ganhar_dinheiro(25)
+def desenhar_barra_vida(tela, inimigo):
+    x = inimigo["x"] - 25
+    y = inimigo["y"] - 45
+    largura = 50
+    altura = 6
+    proporcao = inimigo["vida"] / inimigo["vida_maxima"]
+    pygame.draw.rect(tela, vermelho, (x, y, largura, altura))
+    pygame.draw.rect(tela, verde, (x, y, int(largura * proporcao), altura))
