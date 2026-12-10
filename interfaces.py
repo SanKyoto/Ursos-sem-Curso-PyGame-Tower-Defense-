@@ -9,15 +9,16 @@ preto = (0, 0, 0)
 vermelho = (220, 60, 60)
 verde = (0, 148, 64)
 cinza_escuro = (35, 35, 35)
+amarelo = (245, 210, 80)
 
 def desenhar_ondas(tela, fonte):
     if ondas.modo_infinito == True:
         mensagem = f"Onda: {ondas.ondas} - Infinito"
     else:
         mensagem = f"Onda: {ondas.ondas}/{ondas.maximo_ondas}"
-    texto = fonte.render(mensagem, True, preto)
+    texto = fonte.render(mensagem, True, branco)
     tela.blit(texto, (20, 20))
-
+    
 def desenhar_vidas(tela, fonte):
     texto = fonte.render(f"Vidas: {jogador.vidas}", True, vermelho)
     tela.blit(texto, (20, 60))
@@ -107,3 +108,6 @@ def desenhar_menu(tela, fonte, fonte_titulo, fundo):
         x = centro_x - i.get_width() // 2
         tela.blit(i, (x, y))
         y += 90
+def desenhar_paineis(tela):
+    pygame.draw.rect(tela, cinza_escuro, (10, 10, 330, 130), border_radius=10)
+    pygame.draw.rect(tela, cinza_escuro, (890, 10, 380, 90), border_radius=10)
