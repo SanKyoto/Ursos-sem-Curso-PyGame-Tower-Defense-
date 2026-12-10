@@ -1,0 +1,53 @@
+Olá, Demetrios. Este é o meu diário de IA. Confesso que utilizei em algumas funções que estavam dando erros e outras que não estava conseguindo fazer, e pedi, não a função, mas como fazer. Ele me deu dicas e eu consegui fazer. Neste diário, dividirei em 2 partes: os principais erros que eu tive e o meu aprendizado; as ajudas que eu tive para escrever as funções.
+
+Alguns dos erros que deram no terminal:
+
+Failed building wheel for pygame - na instalação do pygame.
+
+py is not recognized - Erro no terminal.
+
+KeyError: 'tipo' - Errei o atributo em torres.py e não havia encontrado o erro.
+
+AttributeError — blint - Em interfaces.py, simples, eu escrevi "blint" ao invés de "blit".
+
+TypeError — end_pos - Em ataques.py, a função tinha recebido a posição inicial, mas não recebeu a posição final da linha.
+
+TypeError — complex e int. — Em ataques.py, no teorema para calcular a distância dos inimigos, eu me esqueci de elevar Y ao quadrado.
+
+SyntaxWarning — invalid escape sequence — Em main.py, erro nos caminhos das imagens.
+
+As ajudas que tive para escrever as funções:
+
+1. Posicionamento dos magos
+
+Auxílio: solicitei ajuda para criar verificações que impedissem o jogador de posicionar os magos sobre o caminho, sobre outros magos ou fora dos limites da tela.
+
+Aprendizado: compreendi melhor o funcionamento da função abs() e como utilizar condições para verificar a posição dos objetos.
+
+2. Cálculo de distância
+
+Auxílio: tive dificuldade para calcular a distância entre os magos e os inimigos. Durante a implementação, ocorreu um TypeError, que não consegui resolver sozinho.
+
+Aprendizado: entendi como calcular a distância entre dois pontos utilizando suas coordenadas e a potenciação (teorema de Pitágoras).
+
+3. Sistema de ataques
+
+Auxílio: solicitei sugestões de código para identificar os inimigos que estavam dentro do alcance dos magos e representar os ataques por meio de linhas.
+
+Aprendizado: compreendi como percorrer listas de dicionários, identificar alvos e utilizar contadores para controlar a duração dos ataques.
+
+4. Sistema de melhorias
+
+Auxílio: utilizei a IA para entender como aumentar os atributos dos magos conforme seu nível e calcular o preço de cada melhoria.
+
+Aprendizado: aprendi a modificar valores de um dicionário e utilizar condições para limitar o nível dos magos.
+
+5. Seleção e venda dos magos.
+
+Auxílio: solicitei ajuda para identificar qual mago foi selecionado pelo jogador e calcular o valor recebido após sua venda.
+
+Aprendizado: compreendi melhor a utilização de None, a remoção de elementos de uma lista e a divisão inteira.
+
+6. Uso da IA para testes.
+
+Auxílio: solicitei que ela criasse funções para fins de testes, uma para testar os 50 itens no arquivo CSV e outra para testar a exclusão e alteração dos itens, que inclusive o nosso código passou em todos os dois testes. Eles se encontram no mesmo arquivo: teste.py.
