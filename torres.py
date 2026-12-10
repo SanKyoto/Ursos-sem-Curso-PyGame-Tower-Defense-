@@ -109,3 +109,12 @@ def melhorar_torre():
     i["alcance"] += 15
     i["intervalo"] -= 5
     i["valor"] += preco
+    
+def vender_torre():
+    global torre_selecionada
+    if torre_selecionada == None:
+        return
+    valor = torre_selecionada["valor"] // 2
+    jogador.ganhar_dinheiro(valor)
+    torres.remove(torre_selecionada)
+    torre_selecionada = None
