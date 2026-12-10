@@ -86,3 +86,10 @@ def selecionar_torre_mapa(x, y):
         if abs(x - i["x"]) <= 40 and abs(y - i["y"]) <= 40:
             torre_selecionada = i
             return
+
+def desmarcar_torre():
+    global torre_selecionada
+    torre_selecionada = None
+    
+def preco_melhoria(torre):
+    return torre["nivel"] * 75
