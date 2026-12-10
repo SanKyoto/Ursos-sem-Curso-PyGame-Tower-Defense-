@@ -56,3 +56,12 @@ def alterar_partida(id_partida, novo_nome):
             print("Registro alterado!")
             return
     print("Registro não encontrado.")
+def excluir_partida(id_partida):
+    partidas = ler_partidas()
+    for i in partidas.copy():
+        if i["id"] == str(id_partida):
+            partidas.remove(i)
+            atualizar_arquivo(partidas)
+            print("Registro excluido!")
+            return
+    print("Registro nao encontrado.")
