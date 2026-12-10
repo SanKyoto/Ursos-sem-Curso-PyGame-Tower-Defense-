@@ -35,7 +35,7 @@ C:\Users\SEU_USUARIO\AppData\Local\Programs\Python\Python312\Scripts\
 Uma observação: você já tinha conseguido instalar o Pygame 2.6.1 anteriormente usando py -3.12. Portanto, talvez não precise instalá-lo novamente.
 Se quiser, posso te ensinar a configurar o Python para funcionar diretamente com o comando python, sem precisar escrever py -3.12.
 
-0 2 de dezembro
+02 de dezembro
 
 oque eu mandei:
 
@@ -157,7 +157,7 @@ Minha intenção é ajudar vocês a construir o jogo por etapas, explicando o qu
 
 oque eu mandei:
 
-“ boy, como eu inicio o sistemas de torres em? precisa me mostrar o código logo de cara não
+“boy, como eu inicio o sistemas de torres em? precisa me mostrar o código logo de cara não
 
 oque a IA respondeu:
 
@@ -313,7 +313,7 @@ Vamos testar alguns pontos:
 * Clicar próximo às curvas: deve continuar funcionando corretamente.
 Se passar nesses testes, podemos manter sua função e seguir para a próxima parte. O importante é você entender o próprio código!
 
-10  de dezembro
+10 de dezembro
 
 oque eu mandei:
 
@@ -447,7 +447,6 @@ Segundo retângulo:
 * Mesma cor e bordas arredondadas.
 
 Meu aprendizado
-
 
 Durante o desenvolvimento do projeto Tower Defense, aprendi a utilizar Python e a biblioteca Pygame na criação de jogos, colocando em prática os conteúdos estudados nas aulas. Aprimorei meus conhecimentos sobre funções, variáveis, condicionais, estruturas de repetição, listas e dicionários.
 Também aprendi a organizar o código em diferentes arquivos, trabalhar com coordenadas, movimentação de personagens, criação de torres, sistema de ondas e interface gráfica. Além disso, desenvolvi minha capacidade de identificar erros, testar soluções e resolver problemas durante a programação.
