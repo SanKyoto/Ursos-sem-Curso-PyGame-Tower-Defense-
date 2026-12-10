@@ -67,7 +67,8 @@ def desenhar_resultado(tela, fonte, fonte_titulo, estado):
         mensagens = [
             "Voce completou todas as ondas!",
             "C - Continuar jogando",
-            "ENTER - Sair"
+            "R - Reiniciar partida",
+            "ENTER - Menu principal"
         ]
     else:
         titulo = "DERROTA!"
@@ -75,7 +76,8 @@ def desenhar_resultado(tela, fonte, fonte_titulo, estado):
         mensagens = [
             "Suas vidas acabaram!",
             f"Onda alcancada: {ondas.ondas}",
-            "ENTER - Sair"
+            "R - Reiniciar partida",
+            "ENTER - Menu principal"
         ]
     texto = fonte_titulo.render(titulo, True, cor)
     centro_x = lib.Largura // 2
@@ -87,3 +89,16 @@ def desenhar_resultado(tela, fonte, fonte_titulo, estado):
         x = centro_x - texto.get_width() // 2
         tela.blit(texto, (x, y))
         y += 60
+def desenhar_menu(tela, fonte, fonte_titulo):
+    tela.fill(cinza_escuro)
+    textos = [
+        fonte_titulo.render("TOWER DEFENSE", True, branco),
+        fonte.render("ENTER - Jogar", True, verde),
+        fonte.render("ESC - Sair", True, vermelho)
+    ]
+    centro_x = lib.Largura // 2
+    y = 180
+    for i in textos:
+        x = centro_x - i.get_width() // 2
+        tela.blit(i, (x, y))
+        y += 90

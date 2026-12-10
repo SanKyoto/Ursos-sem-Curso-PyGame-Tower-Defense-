@@ -22,7 +22,7 @@ imagens_torres = {
     "gelo": mago_de_gelo,
     "fogo": mago_de_fogo
 }
-estado = "jogando"
+estado = "menu"
 fonte = pygame.font.SysFont("Arial", 30)
 fonte_atributos = pygame.font.SysFont("Arial", 22)
 fonte_titulo = pygame.font.SysFont("Arial", 70)
@@ -54,9 +54,18 @@ while rodando:
                 torres.criar_torre(x, y, lib.caminho)
             elif evento.button == 3:
                 torres.selecionar_torre_mapa(x, y)
-        if evento.type == pygame.KEYDOWN and estado != "jogando":
+        if evento.type == pygame.KEYDOWN and estado == "menu":
             if evento.key == pygame.K_RETURN:
+                reiniciar_jogo()
+                estado = "jogando"
+            elif evento.key == pygame.K_ESCAPE:
                 rodando = False
+        elif evento.type == pygame.KEYDOWN and estado in ["vitoria", "derrota"]:
+            if evento.key == pygame.K_RETURN:
+                estado = "menu"
+            elif evento.key == pygame.K_r:
+                reiniciar_jogo()
+                estado = "jogando"
             elif evento.key == pygame.K_c and estado == "vitoria":
                 ondas.continuar_jogo()
                 estado = "jogando"
@@ -85,7 +94,9 @@ while rodando:
     interfaces.desenhar_dinheiro(tela, fonte)
     interfaces.desenhar_selecao(tela, fonte)
     interfaces.desenhar_atributos(tela, fonte_atributos)
-    if estado != "jogando":
+    if estado == "menu":
+        interfaces.desenhar_menu(tela, fonte, fonte_titulo)
+    elif estado in ["vitoria", "derrota"]:
         interfaces.desenhar_resultado(tela, fonte, fonte_titulo, estado)
     pygame.display.update()
     relogio.tick(60)
