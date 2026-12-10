@@ -26,6 +26,14 @@ estado = "jogando"
 fonte = pygame.font.SysFont("Arial", 30)
 fonte_atributos = pygame.font.SysFont("Arial", 22)
 fonte_titulo = pygame.font.SysFont("Arial", 70)
+
+def reiniciar_jogo():
+    jogador.reiniciar_jogador()
+    ondas.reiniciar_ondas()
+    inimigos.reiniciar_inimigos()
+    torres.reiniciar_torres()
+    ataques.reiniciar_ataques()
+    
 rodando = True
 while rodando:
     for evento in pygame.event.get():
