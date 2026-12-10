@@ -2,14 +2,20 @@ import pygame
 import ondas
 import jogador
 import torres 
+import biblioteca as lib
 
 branco = (245, 245, 245)
 preto = (0, 0, 0)
 vermelho = (220, 60, 60)
 verde = (0, 148, 64)
+cinza_escuro = (35, 35, 35)
 
 def desenhar_ondas(tela, fonte):
-    texto = fonte.render(f"Ondas: {ondas.ondas}", True, preto)
+    if ondas.modo_infinito == True:
+        mensagem = f"Onda: {ondas.ondas} - Infinito"
+    else:
+        mensagem = f"Onda: {ondas.ondas}/{ondas.maximo_ondas}"
+    texto = fonte.render(mensagem, True, preto)
     tela.blit(texto, (20, 20))
 
 def desenhar_vidas(tela, fonte):
@@ -52,3 +58,32 @@ def desenhar_atributos(tela, fonte):
             texto = fonte.render(i, True, preto)
             tela.blit(texto, (990, y))
             y += 27
+
+def desenhar_resultado(tela, fonte, fonte_titulo, estado):
+    tela.fill(cinza_escuro)
+    if estado == "vitoria":
+        titulo = "VITORIA!"
+        cor = verde
+        mensagens = [
+            "Voce completou todas as ondas!",
+            "C - Continuar jogando",
+            "ENTER - Sair"
+        ]
+    else:
+        titulo = "DERROTA!"
+        cor = vermelho
+        mensagens = [
+            "Suas vidas acabaram!",
+            f"Onda alcancada: {ondas.ondas}",
+            "ENTER - Sair"
+        ]
+    texto = fonte_titulo.render(titulo, True, cor)
+    centro_x = lib.Largura // 2
+    x = centro_x - texto.get_width() // 2
+    tela.blit(texto, (x, 200))
+    y = 320
+    for i in mensagens:
+        texto = fonte.render(i, True, branco)
+        x = centro_x - texto.get_width() // 2
+        tela.blit(texto, (x, y))
+        y += 60

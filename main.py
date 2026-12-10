@@ -22,12 +22,14 @@ imagens_torres = {
     "gelo": mago_de_gelo,
     "fogo": mago_de_fogo
 }
+estado = "jogando"
 fonte = pygame.font.SysFont("Arial", 30)
 fonte_atributos = pygame.font.SysFont("Arial", 22)
+fonte_titulo = pygame.font.SysFont("Arial", 70)
 rodando = True
 while rodando:
     for evento in pygame.event.get():
-        if evento.type == pygame.KEYDOWN:
+        if evento.type == pygame.KEYDOWN and estado == "jogando":
             if evento.key == pygame.K_1:
                 torres.selecionar_torre("gelo")
             elif evento.key == pygame.K_2:
@@ -38,21 +40,30 @@ while rodando:
                 torres.vender_torre()
             elif evento.key == pygame.K_ESCAPE:
                 torres.desmarcar_torre()
-        if evento.type == pygame.MOUSEBUTTONDOWN:
+        if evento.type == pygame.MOUSEBUTTONDOWN and estado == "jogando":
             x, y = evento.pos
             if evento.button == 1:
                 torres.criar_torre(x, y, lib.caminho)
             elif evento.button == 3:
                 torres.selecionar_torre_mapa(x, y)
+        if evento.type == pygame.KEYDOWN and estado != "jogando":
+            if evento.key == pygame.K_RETURN:
+                rodando = False
+            elif evento.key == pygame.K_c and estado == "vitoria":
+                ondas.continuar_jogo()
+                estado = "jogando"
         if evento.type == pygame.QUIT:
             rodando = False
-    ondas.gerar_magos(lib.caminho)
-    inimigos.movimentar_magos(lib.caminho)
-    ataques.atacar()
-    ataques.atualizar_raios()
-    if jogador.vidas <= 0:
-        rodando = False
-    ondas.proxima_onda()
+    if estado == "jogando":
+        ondas.gerar_magos(lib.caminho)
+        inimigos.movimentar_magos(lib.caminho)
+        ataques.atacar()
+        ataques.atualizar_raios()
+        ondas.proxima_onda()
+        if jogador.vidas <= 0:
+            estado = "derrota"
+        elif ondas.finalizado == True:
+            estado = "vitoria"
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.terra, False, lib.caminho, 70)
     for ponto in lib.caminho:
@@ -66,6 +77,8 @@ while rodando:
     interfaces.desenhar_dinheiro(tela, fonte)
     interfaces.desenhar_selecao(tela, fonte)
     interfaces.desenhar_atributos(tela, fonte_atributos)
+    if estado != "jogando":
+        interfaces.desenhar_resultado(tela, fonte, fonte_titulo, estado)
     pygame.display.update()
     relogio.tick(60)
 pygame.quit()
