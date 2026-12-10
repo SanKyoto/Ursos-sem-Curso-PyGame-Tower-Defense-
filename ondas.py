@@ -40,3 +40,12 @@ def reiniciar_ondas():
     gerados = 0
     finalizado = False
     modo_infinito = False
+
+def reiniciar_ondas():
+    global ondas, quantidade, contador, gerados, finalizado, modo_infinito
+    ondas = 1
+    quantidade = ondas * 2
+    contador = 0
+    gerados = 0
+    finalizado = False
+    modo_infinito = False
