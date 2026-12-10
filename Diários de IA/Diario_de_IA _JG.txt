@@ -445,3 +445,10 @@ Segundo retângulo:
 * Largura: 380 pixels.
 * Altura: 90 pixels.
 * Mesma cor e bordas arredondadas.
+
+Meu aprendizado
+
+
+Durante o desenvolvimento do projeto Tower Defense, aprendi a utilizar Python e a biblioteca Pygame na criação de jogos, colocando em prática os conteúdos estudados nas aulas. Aprimorei meus conhecimentos sobre funções, variáveis, condicionais, estruturas de repetição, listas e dicionários.
+Também aprendi a organizar o código em diferentes arquivos, trabalhar com coordenadas, movimentação de personagens, criação de torres, sistema de ondas e interface gráfica. Além disso, desenvolvi minha capacidade de identificar erros, testar soluções e resolver problemas durante a programação.
+O projeto também contribuiu para melhorar meu raciocínio lógico, minha autonomia e minha experiência com trabalho em equipe e divisão de tarefas.
