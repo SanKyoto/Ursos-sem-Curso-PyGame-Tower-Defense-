@@ -91,6 +91,7 @@ while rodando:
     inimigos.desenhar_magos(tela, mago)
     torres.desenhar_torres(tela, imagens_torres)
     ataques.desenhar_raios(tela)
+    interfaces.desenhar_paineis(tela)
     interfaces.desenhar_ondas(tela, fonte)
     interfaces.desenhar_vidas(tela, fonte)
     interfaces.desenhar_dinheiro(tela, fonte)
