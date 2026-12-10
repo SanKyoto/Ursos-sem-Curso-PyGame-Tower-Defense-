@@ -125,3 +125,9 @@ def desenhar_alcance(tela):
     if torre_selecionada != None:
         i = torre_selecionada
         pygame.draw.circle(tela, branco, (i["x"], i["y"]), i["alcance"], 2)
+
+def reiniciar_torres():
+    global selecionada, torre_selecionada
+    torres.clear()
+    selecionada = "fogo"
+    torre_selecionada = None
