@@ -91,6 +91,11 @@ def desenhar_resultado(tela, fonte, fonte_titulo, estado):
         y += 60
 def desenhar_menu(tela, fonte, fonte_titulo, fundo):
     tela.blit(fundo, (0, 0))
+    largura = 700
+    altura = 480
+    x = (lib.Largura - largura) // 2
+    y = (lib.Altura - altura) // 2
+    pygame.draw.rect(tela, cinza_escuro, (x, y, largura, altura), border_radius=15)
     textos = [
         fonte_titulo.render("TOWER DEFENSE", True, branco),
         fonte.render("ENTER - Jogar", True, verde),
