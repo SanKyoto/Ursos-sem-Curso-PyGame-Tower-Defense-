@@ -52,7 +52,7 @@ while rodando:
                 torres.desmarcar_torre()
         if evento.type == pygame.MOUSEBUTTONDOWN and estado == "jogando":
             x, y = evento.pos
-            if evento.button == 1:
+            if evento.button == 1 and torres.torre_selecionada == None:
                 torres.criar_torre(x, y, lib.caminho)
             elif evento.button == 3:
                 torres.selecionar_torre_mapa(x, y)
