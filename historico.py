@@ -64,4 +64,4 @@ def excluir_partida(id_partida):
             atualizar_arquivo(partidas)
             print("Registro excluido!")
             return
-    print("Registro nao encontrado.")
+    print("Registro não encontrado.")
