@@ -6,6 +6,10 @@ import ondas
 import jogador
 import torres
 import ataques
+import historico 
+nome_jogador = input("Digite seu nome: ").strip()
+if nome_jogador == "":
+    nome_jogador = "Jogador"
 pygame.init()
 tela = pygame.display.set_mode((lib.Largura, lib.Altura))
 pygame.display.set_caption("Tower Defense")
@@ -81,8 +85,10 @@ while rodando:
         ondas.proxima_onda()
         if jogador.vidas <= 0:
             estado = "derrota"
+            historico.salvar_partida(nome_jogador, ondas.ondas, jogador.vidas, jogador.dinheiro, estado, ondas.modo_infinito)
         elif ondas.finalizado == True:
             estado = "vitoria"
+            historico.salvar_partida(nome_jogador, ondas.ondas, jogador.vidas, jogador.dinheiro, estado, ondas.modo_infinito)
     tela.blit(mapa, (0, 0))
     pygame.draw.lines(tela, lib.terra, False, lib.caminho, 70)
     for ponto in lib.caminho:
