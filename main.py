@@ -23,6 +23,7 @@ imagens_torres = {
     "fogo": mago_de_fogo
 }
 fonte = pygame.font.SysFont("Arial", 30)
+fonte_atributos = pygame.font.SysFont("Arial", 22)
 rodando = True
 while rodando:
     for evento in pygame.event.get():
@@ -31,10 +32,18 @@ while rodando:
                 torres.selecionar_torre("gelo")
             elif evento.key == pygame.K_2:
                 torres.selecionar_torre("fogo")
+            elif evento.key == pygame.K_m:
+                torres.melhorar_torre()
+            elif evento.key == pygame.K_v:
+                torres.vender_torre()
+            elif evento.key == pygame.K_ESCAPE:
+                torres.desmarcar_torre()
         if evento.type == pygame.MOUSEBUTTONDOWN:
+            x, y = evento.pos
             if evento.button == 1:
-                x, y = evento.pos
                 torres.criar_torre(x, y, lib.caminho)
+            elif evento.button == 3:
+                torres.selecionar_torre_mapa(x, y)
         if evento.type == pygame.QUIT:
             rodando = False
     ondas.gerar_magos(lib.caminho)
@@ -48,6 +57,7 @@ while rodando:
     pygame.draw.lines(tela, lib.terra, False, lib.caminho, 70)
     for ponto in lib.caminho:
         pygame.draw.circle(tela, lib.terra, ponto, 35)
+    torres.desenhar_alcance(tela)
     inimigos.desenhar_magos(tela, mago)
     torres.desenhar_torres(tela, imagens_torres)
     ataques.desenhar_raios(tela)
@@ -55,6 +65,7 @@ while rodando:
     interfaces.desenhar_vidas(tela, fonte)
     interfaces.desenhar_dinheiro(tela, fonte)
     interfaces.desenhar_selecao(tela, fonte)
+    interfaces.desenhar_atributos(tela, fonte_atributos)
     pygame.display.update()
     relogio.tick(60)
 pygame.quit()

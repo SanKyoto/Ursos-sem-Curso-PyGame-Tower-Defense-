@@ -6,7 +6,9 @@ azul = (100, 200, 255)
 laranja = (255, 100, 0)
 
 def calcular_distancia(x1, y1, x2, y2):
-    distancia = ((x2 - x1)**2 + (y2 - y1))**0.5
+    diferenca_x = x2 - x1
+    diferenca_y = y2 - y1
+    distancia = (diferenca_x**2 + diferenca_y**2)**0.5
     return distancia
 def encontrar_inimigo(torre):
     for i in inimigos.magos:

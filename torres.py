@@ -62,14 +62,14 @@ def criar_torre (x,y,caminho):
         return
     if not verificar_limites(x,y):
         return
-    torre={
-        "x":x,
-        "y":y,
-        "tipo":selecionada,
-        "dano":tipo["dano"],
-        "alcance":tipo["alcance"],
-        "intervalo":tipo["intervalo"],
-        "contador":0,
+    torre = {
+        "x": x,
+        "y": y,
+        "tipo": selecionada,
+        "dano": tipo["dano"],
+        "alcance": tipo["alcance"],
+        "intervalo": tipo["intervalo"],
+        "contador": 0,
         "nivel": 1,
         "valor": tipo["preco"]
     }
