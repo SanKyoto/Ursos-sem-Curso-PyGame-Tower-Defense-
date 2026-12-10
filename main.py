@@ -91,6 +91,8 @@ while rodando:
     inimigos.desenhar_magos(tela, mago)
     torres.desenhar_torres(tela, imagens_torres)
     ataques.desenhar_raios(tela)
+    if estado == "jogando" and torres.torre_selecionada == None:
+        torres.desenhar_previa(tela, imagens_torres, lib.caminho)
     interfaces.desenhar_paineis(tela)
     interfaces.desenhar_ondas(tela, fonte)
     interfaces.desenhar_vidas(tela, fonte)

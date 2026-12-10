@@ -4,6 +4,8 @@ import pygame
 
 branco = (255, 255, 255)
 torres = []
+verde = (0, 200, 0)
+vermelho = (220, 0, 0)
 selecionada = "fogo"
 tamanho = 80
 torre_selecionada = None
@@ -141,3 +143,14 @@ def reiniciar_torres():
     torres.clear()
     selecionada = "fogo"
     torre_selecionada = None
+def desenhar_previa(tela, imagens, caminho):
+    x, y = pygame.mouse.get_pos()
+    tipo = tipos[selecionada]
+    if verificar_posicao(x, y, caminho):
+        cor = verde
+    else:
+        cor = vermelho
+    pygame.draw.circle(tela, cor, (x, y), tipo["alcance"], 2)
+    imagem = imagens[selecionada].copy()
+    imagem.set_alpha(130)
+    tela.blit(imagem, (x - 40, y - 40))
