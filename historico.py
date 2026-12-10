@@ -42,3 +42,8 @@ def listar_partidas():
         print(f"Modo: {i['modo']}")
         print("--------------------")
     print(f"Total de partidas: {len(partidas)}")
+def atualizar_arquivo(partidas):
+    with open(arquivo, "w", newline="", encoding="utf-8") as f:
+        escritor = csv.DictWriter(f, fieldnames=campos)
+        escritor.writeheader()
+        escritor.writerows(partidas)
