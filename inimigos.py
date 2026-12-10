@@ -55,3 +55,5 @@ def desenhar_barra_vida(tela, inimigo):
     proporcao = inimigo["vida"] / inimigo["vida_maxima"]
     pygame.draw.rect(tela, vermelho, (x, y, largura, altura))
     pygame.draw.rect(tela, verde, (x, y, int(largura * proporcao), altura))
+def reiniciar_inimigos():
+    magos.clear()
