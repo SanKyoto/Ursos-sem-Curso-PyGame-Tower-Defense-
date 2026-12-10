@@ -1,6 +1,8 @@
 import jogador
 import biblioteca as lib
+import pygame
 
+branco = (255, 255, 255)
 torres = []
 selecionada = "fogo"
 tamanho = 80
@@ -118,3 +120,8 @@ def vender_torre():
     jogador.ganhar_dinheiro(valor)
     torres.remove(torre_selecionada)
     torre_selecionada = None
+
+def desenhar_alcance(tela):
+    if torre_selecionada != None:
+        i = torre_selecionada
+        pygame.draw.circle(tela, branco, (i["x"], i["y"]), i["alcance"], 2)
