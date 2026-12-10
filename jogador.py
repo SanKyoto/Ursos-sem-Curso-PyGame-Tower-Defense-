@@ -9,3 +9,7 @@ def ganhar_dinheiro(valor):
 def gastar_dinheiro(valor):
     global dinheiro
     dinheiro -= valor
+def reiniciar_jogador():
+    global vidas, dinheiro
+    vidas = 20
+    dinheiro = 500
