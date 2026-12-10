@@ -89,8 +89,8 @@ def desenhar_resultado(tela, fonte, fonte_titulo, estado):
         x = centro_x - texto.get_width() // 2
         tela.blit(texto, (x, y))
         y += 60
-def desenhar_menu(tela, fonte, fonte_titulo):
-    tela.fill(cinza_escuro)
+def desenhar_menu(tela, fonte, fonte_titulo, fundo):
+    tela.blit(fundo, (0, 0))
     textos = [
         fonte_titulo.render("TOWER DEFENSE", True, branco),
         fonte.render("ENTER - Jogar", True, verde),

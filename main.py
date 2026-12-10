@@ -12,6 +12,8 @@ pygame.display.set_caption("Tower Defense")
 relogio = pygame.time.Clock()
 mapa = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\mapa.png")
 mapa = pygame.transform.scale(mapa, (lib.Largura, lib.Altura))
+fundo_menu = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\menu.webp")
+fundo_menu = pygame.transform.scale(fundo_menu, (lib.Largura, lib.Altura))
 mago = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\inimigo_preto.png").convert_alpha()
 mago = pygame.transform.scale(mago, (80, 80))
 mago_de_gelo = pygame.image.load("Ursos-sem-Curso-PyGame-Tower-Defense-\img\mago_de_gelo.png").convert_alpha()
@@ -95,7 +97,7 @@ while rodando:
     interfaces.desenhar_selecao(tela, fonte)
     interfaces.desenhar_atributos(tela, fonte_atributos)
     if estado == "menu":
-        interfaces.desenhar_menu(tela, fonte, fonte_titulo)
+        interfaces.desenhar_menu(tela, fonte, fonte_titulo, fundo_menu)
     elif estado in ["vitoria", "derrota"]:
         interfaces.desenhar_resultado(tela, fonte, fonte_titulo, estado)
     pygame.display.update()
