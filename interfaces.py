@@ -11,7 +11,11 @@ verde = (0, 148, 64)
 cinza_escuro = (35, 35, 35)
 
 def desenhar_ondas(tela, fonte):
-    texto = fonte.render(f"Ondas: {ondas.ondas}", True, preto)
+    if ondas.modo_infinito == True:
+        mensagem = f"Onda: {ondas.ondas} - Infinito"
+    else:
+        mensagem = f"Onda: {ondas.ondas}/{ondas.maximo_ondas}"
+    texto = fonte.render(mensagem, True, preto)
     tela.blit(texto, (20, 20))
 
 def desenhar_vidas(tela, fonte):

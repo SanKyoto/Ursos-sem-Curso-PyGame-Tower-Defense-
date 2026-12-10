@@ -25,6 +25,7 @@ imagens_torres = {
 estado = "jogando"
 fonte = pygame.font.SysFont("Arial", 30)
 fonte_atributos = pygame.font.SysFont("Arial", 22)
+fonte_titulo = pygame.font.SysFont("Arial", 70)
 rodando = True
 while rodando:
     for evento in pygame.event.get():
@@ -76,6 +77,8 @@ while rodando:
     interfaces.desenhar_dinheiro(tela, fonte)
     interfaces.desenhar_selecao(tela, fonte)
     interfaces.desenhar_atributos(tela, fonte_atributos)
+    if estado != "jogando":
+        interfaces.desenhar_resultado(tela, fonte, fonte_titulo, estado)
     pygame.display.update()
     relogio.tick(60)
 pygame.quit()
