@@ -30,3 +30,15 @@ def salvar_partida(nome, onda, vidas, dinheiro, resultado, modo):
     with open(arquivo, "a", newline="", encoding="utf-8") as f:
         escritor = csv.writer(f)
         escritor.writerow([id_partida, nome, onda, vidas, dinheiro, resultado, modo])
+def listar_partidas():
+    partidas = ler_partidas()
+    for i in partidas:
+        print(f"ID: {i['id']}")
+        print(f"Jogador: {i['jogador']}")
+        print(f"Onda: {i['onda']}")
+        print(f"Vidas: {i['vidas']}")
+        print(f"Dinheiro: {i['dinheiro']}")
+        print(f"Resultado: {i['resultado']}")
+        print(f"Modo: {i['modo']}")
+        print("--------------------")
+    print(f"Total de partidas: {len(partidas)}")
