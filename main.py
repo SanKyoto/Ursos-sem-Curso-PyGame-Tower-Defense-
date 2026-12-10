@@ -45,6 +45,12 @@ while rodando:
                 torres.criar_torre(x, y, lib.caminho)
             elif evento.button == 3:
                 torres.selecionar_torre_mapa(x, y)
+        if evento.type == pygame.KEYDOWN and estado != "jogando":
+            if evento.key == pygame.K_RETURN:
+                rodando = False
+            elif evento.key == pygame.K_c and estado == "vitoria":
+                ondas.continuar_jogo()
+                estado = "jogando"
         if evento.type == pygame.QUIT:
             rodando = False
     if estado == "jogando":
