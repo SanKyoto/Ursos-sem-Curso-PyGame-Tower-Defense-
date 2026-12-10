@@ -7,6 +7,7 @@ intervalo = 60
 gerados = 0
 maximo_ondas = 10
 finalizado = False
+modo_infinito = False
 
 def gerar_magos(caminho):
     global contador, gerados
@@ -16,13 +17,18 @@ def gerar_magos(caminho):
             inimigos.criar_magos(caminho)
             gerados += 1
         contador = 0
-def proxima_onda ():
+def proxima_onda():
     global ondas, quantidade, gerados, contador, finalizado
-    if gerados==quantidade and len(inimigos.magos)==0:
-        if ondas == maximo_ondas:
+    if gerados == quantidade and len(inimigos.magos) == 0:
+        if ondas == maximo_ondas and modo_infinito == False:
             finalizado = True
         else:
-            ondas+=1
-            quantidade=ondas*2
-            gerados=0
-            contador=0
+            ondas += 1
+            quantidade = ondas * 2
+            gerados = 0
+            contador = 0
+def continuar_jogo():
+    global modo_infinito, finalizado
+    modo_infinito = True
+    finalizado = False
+    proxima_onda()
