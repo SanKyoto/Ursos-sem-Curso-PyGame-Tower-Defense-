@@ -47,3 +47,12 @@ def atualizar_arquivo(partidas):
         escritor = csv.DictWriter(f, fieldnames=campos)
         escritor.writeheader()
         escritor.writerows(partidas)
+def alterar_partida(id_partida, novo_nome):
+    partidas = ler_partidas()
+    for i in partidas:
+        if i["id"] == str(id_partida):
+            i["jogador"] = novo_nome
+            atualizar_arquivo(partidas)
+            print("Registro alterado!")
+            return
+    print("Registro não encontrado.")
