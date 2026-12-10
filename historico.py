@@ -13,3 +13,10 @@ def ler_partidas():
         leitor = csv.DictReader(f)
         partidas = list(leitor)
     return partidas
+def gerar_id():
+    partidas = ler_partidas()
+    maior_id = 0
+    for i in partidas:
+        if int(i["id"]) > maior_id:
+            maior_id = int(i["id"])
+    return maior_id + 1
