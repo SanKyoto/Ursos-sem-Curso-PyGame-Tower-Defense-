@@ -93,3 +93,19 @@ def desmarcar_torre():
     
 def preco_melhoria(torre):
     return torre["nivel"] * 75
+
+def melhorar_torre():
+    if torre_selecionada == None:
+        return
+    i = torre_selecionada
+    if i["nivel"] >= 5:
+        return
+    preco = preco_melhoria(i)
+    if jogador.dinheiro < preco:
+        return
+    jogador.gastar_dinheiro(preco)
+    i["nivel"] += 1
+    i["dano"] += 5
+    i["alcance"] += 15
+    i["intervalo"] -= 5
+    i["valor"] += preco
