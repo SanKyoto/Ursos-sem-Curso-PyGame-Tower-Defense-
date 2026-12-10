@@ -50,4 +50,6 @@ def desenhar_raios(tela):
             cor = laranja
         alvo = i["alvo"]
         pygame.draw.line(tela, cor, (i["x"], i["y"]), (alvo["x"], alvo["y"]), 5)
-        
+
+def reiniciar_ataques():
+    raios.clear()
