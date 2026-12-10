@@ -7,3 +7,9 @@ def criar_arquivo():
         if f.read() == "":
             escritor = csv.writer(f)
             escritor.writerow(campos)
+def ler_partidas():
+    criar_arquivo()
+    with open(arquivo, "r", encoding="utf-8") as f:
+        leitor = csv.DictReader(f)
+        partidas = list(leitor)
+    return partidas
