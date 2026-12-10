@@ -20,3 +20,13 @@ def gerar_id():
         if int(i["id"]) > maior_id:
             maior_id = int(i["id"])
     return maior_id + 1
+def salvar_partida(nome, onda, vidas, dinheiro, resultado, modo):
+    criar_arquivo()
+    id_partida = gerar_id()
+    if modo == True:
+        modo = "Infinito"
+    else:
+        modo = "Normal"
+    with open(arquivo, "a", newline="", encoding="utf-8") as f:
+        escritor = csv.writer(f)
+        escritor.writerow([id_partida, nome, onda, vidas, dinheiro, resultado, modo])
