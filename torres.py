@@ -78,3 +78,11 @@ def desenhar_torres(tela, imagens):
     for i in torres:
         imagem = imagens[i["tipo"]]
         tela.blit(imagem, (i["x"] - 40, i["y"] - 40))
+        
+def selecionar_torre_mapa(x, y):
+    global torre_selecionada
+    torre_selecionada = None
+    for i in torres:
+        if abs(x - i["x"]) <= 40 and abs(y - i["y"]) <= 40:
+            torre_selecionada = i
+            return
