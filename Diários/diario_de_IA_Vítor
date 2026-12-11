@@ -1,0 +1,55 @@
+Diário de utilização da IA — Vítor
+Primeiras utilizações
+No começo do projeto, pedi ajuda para instalar o Pygame e configurar a biblioteca para
+conseguir utilizá-la no VS Code. Como tive dificuldades na primeira tentativa, precisei
+seguir outro passo a passo e verificar uma versão compatível com o programa. Também
+busquei orientações para começar o desenvolvimento, pois ainda não sabia muito bem
+por onde iniciar. Com isso, consegui entender melhor como preparar o ambiente e
+conversar com meu grupo sobre a organização do sistema de ondas e do controle de
+vidas.
+1. Interface gráfica
+Auxílio: Pedi ajuda para organizar os painéis de informações, centralizar os textos e
+mostrar os dados do jogador durante a partida.
+Aprendizado: Aprendi a utilizar render(), get_rect() e blit() para apresentar textos e
+informações na tela com o Pygame.
+2. Prévia dos magos
+Auxílio: Usei a IA para entender como mostrar uma imagem transparente do mago
+acompanhando o movimento do mouse antes da compra.
+Aprendizado: Entendi melhor como funcionam os comandos get_pos(), copy() e
+set_alpha().
+3. Telas e estados do jogo
+Auxílio: Pedi sugestões para organizar o menu inicial e as telas de vitória e derrota, além
+de controlar a mudança entre elas.
+Aprendizado: Compreendi como utilizar variáveis e eventos do teclado para controlar os
+diferentes estados do jogo.
+4. Armazenamento em CSV
+Auxílio: Recebi ajuda para criar um arquivo CSV que guardasse informações das partidas,
+como nome do jogador, onda alcançada, vidas, dinheiro e resultado.
+Aprendizado: Aprendi a utilizar a biblioteca csv e entendi melhor os modos de abertura de
+arquivos, como r, w e a.
+5. Identificação dos registros
+Auxílio: Pedi ajuda para criar um identificador para cada partida, evitando que registros
+diferentes ficassem com o mesmo ID no histórico.
+Aprendizado: Entendi como percorrer os registros existentes, converter valores com int() e
+encontrar o maior ID armazenado.
+6. Gerenciamento do histórico
+Auxílio: Usei a IA para entender como consultar, alterar e excluir informações do arquivo
+CSV, além de organizar o menu de gerenciamento pelo terminal.
+Aprendizado: Aprendi melhor como funcionam as operações CRUD e os comandos
+DictReader(), DictWriter(), writeheader() e writerows().
+7. Sistema de ondas
+Auxílio: Pedi ajuda para começar a desenvolver o sistema de ondas do Tower Defense,
+definindo quantos zumbis aparecem em cada rodada e pensando em como aumentar a
+dificuldade durante a partida.
+Aprendizado: Comecei a entender como usar variáveis para controlar as ondas e calcular a
+quantidade de inimigos de acordo com a rodada atual.
+8. Controle de vidas
+Auxílio: Solicitei orientações para desenvolver o sistema de vidas do jogador, que controla
+quantas vidas ainda restam e identifica quando a partida deve terminar.
+Aprendizado: Entendi melhor como organizar as funções de controle de vidas e relacionar
+esse sistema com as ondas e os outros elementos do jogo.
+Considerações finais
+A utilização da IA me ajudou em várias etapas do projeto, desde a instalação do Pygame
+até o desenvolvimento dos sistemas do jogo. Com esse apoio, consegui tirar dúvidas,
+entender melhor os códigos e aprender sobre interface gráfica, arquivos CSV e lógica de
+programação. Também foi útil para organizar as ideias com meu grupo e avançar no desenvolvimento com mais segurança e autonomia
